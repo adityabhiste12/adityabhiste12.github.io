@@ -26,7 +26,7 @@ function App() {
       </div>
 
       {/* Floating Gooey Nav */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+      <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50">
         <GooeyNav
           items={[
             { label: 'Home', href: '#home' },
