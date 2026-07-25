@@ -74,8 +74,8 @@ export const OrbitingIcons: React.FC = () => {
   };
 
   return (
-    <div className="relative flex items-center justify-center h-[650px] w-full max-w-[650px] mx-auto overflow-hidden [perspective:1000px]">
-      <div className="relative flex items-center justify-center w-full h-full [transform:rotateX(60deg)_rotateY(-15deg)] transform-gpu select-none">
+    <div className="relative flex items-center justify-center h-[420px] sm:h-[650px] w-full max-w-[650px] mx-auto overflow-hidden [perspective:1000px]">
+      <div className="relative flex items-center justify-center w-full h-full [transform:rotateX(60deg)_rotateY(-15deg)] transform-gpu select-none scale-[0.6] sm:scale-100">
 
         {/* Core Node */}
         <div className="absolute z-30 flex flex-col items-center justify-center w-24 h-24 rounded-full border-2 border-accent bg-[#07070d]/90 shadow-[0_0_50px_rgba(170,59,255,0.7)] [transform:rotateX(-60deg)_rotateY(15deg)] group transition-all duration-500 hover:scale-110">

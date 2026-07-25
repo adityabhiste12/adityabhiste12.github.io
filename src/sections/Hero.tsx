@@ -136,8 +136,11 @@ export const Hero: React.FC = () => {
 
             <Magnetic>
               <a
-                href="#"
-                className="group flex items-center gap-2 border border-white/10 bg-zinc-900/30 backdrop-blur-sm text-zinc-300 font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-full hover:border-white/20 hover:text-white transition-all"
+                href="/Aditya_Bhiste_Resume.pdf"
+                download="Aditya_Bhiste_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-2 border border-white/10 bg-zinc-900/30 backdrop-blur-sm text-zinc-300 font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-full hover:border-white/20 hover:text-white transition-all cursor-pointer"
               >
                 <Download size={12} />
                 Resume
