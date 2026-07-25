@@ -34,7 +34,7 @@ export const About: React.FC = () => (
       {/* Heading */}
       <div className="text-left mb-16 space-y-2">
         <p className="text-xs font-mono text-accent uppercase tracking-widest">// ABOUT ME</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Aspiring AI Engineer</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Aspiring Engineer</h2>
         <p className="text-sm text-zinc-400 max-w-xl">
           A final-year Computer Engineering student who loves building things that actually work.
         </p>
@@ -53,14 +53,12 @@ export const About: React.FC = () => (
                 ICEM, Pune (Savitribai Phule Pune University), graduating in 2026 with a CGPA of 8.79.
               </p>
               <p>
-                I'm an <strong className="text-white">aspiring AI Engineer and Full Stack Developer</strong> who loves building real-world projects 
-                — from AI agent platforms that orchestrate autonomous workflows to e-commerce systems 
-                and real-time multiplayer games.
+                I'm an <strong className="text-white">aspiring Engineer</strong> who loves building real-world projects and also with practical experience in 
+                <strong className="text-white"> SQL, Python, REST APIs, and Power BI</strong>. Built and deployed two end-to-end production-grade applications.
+                Interned as a fullstack developer with hands-on exposure to structured workflows, API design, and database management.
               </p>
               <p>
-                I care about writing clean, purposeful code and solving problems that matter. When I'm not 
-                building side projects, I'm exploring new tools in the Python/AI ecosystem or participating 
-                in hackathons.
+                Strong communicator; comfortable explaining technical issues to both technical and non-technical audiences.
               </p>
             </div>
           </SpotlightCard>
