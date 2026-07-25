@@ -44,7 +44,7 @@ const projects: Project[] = [
     description:
       'Engineered a real-time gesture recognition pipeline using OpenCV and MediaPipe for live hand-landmark extraction. Trained a TensorFlow/Keras multi-class classifier achieving 90%+ test accuracy; deployed via a scalable FastAPI async REST backend.',
     tech: ['Python', 'TensorFlow', 'MediaPipe', 'OpenCV', 'FastAPI'],
-    github: 'https://github.com/adityabhiste',
+    github: 'https://github.com/adityabhiste12/Sign-translator.git',
     demo: '#',
     accentColor: 'text-accent-purple',
     glowColor: 'rgba(170,59,255,0.12)',
@@ -57,7 +57,7 @@ const projects: Project[] = [
     description:
       'A futuristic, interactive developer portfolio built with React, Vite, Tailwind CSS v4, and Framer Motion. Features ReactBits physics Lanyard, gooey navigation, spotlight hover effects, and smooth scroll animations.',
     tech: ['React.js', 'Tailwind CSS', 'Framer Motion', 'ReactBits'],
-    github: 'https://github.com/adityabhiste',
+    github: 'https://github.com/adityabhiste12/adityabhiste12.github.io.git',
     demo: '#',
     accentColor: 'text-emerald-400',
     glowColor: 'rgba(16,185,129,0.12)',

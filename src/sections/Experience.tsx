@@ -46,7 +46,7 @@ const timelineData: TimelineItem[] = [
     date: '2022 - 2026',
     bullets: [
       'Currently pursuing final year of Bachelor of Engineering in Computer Engineering.',
-      'Maintained strong academic performance with a current CGPA of 8.79 / 10.0.',
+      'Maintained strong academic performance with an aggregate CGPA of 7.92 / 10.0 (4th Year SGPA: 8.82).',
       'Active participant in technical projects and continuous learning.'
     ],
     icon: <GraduationCap size={16} />,

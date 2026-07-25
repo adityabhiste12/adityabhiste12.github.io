@@ -50,7 +50,7 @@ export const About: React.FC = () => (
             <div className="space-y-4 text-sm text-zinc-300 leading-relaxed">
               <p>
                 I'm <strong className="text-white">Aditya Rajkumar Bhiste</strong>, a final-year Computer Engineering student at 
-                ICEM, Pune (Savitribai Phule Pune University), graduating in 2026 with a CGPA of 8.79.
+                ICEM, Pune (Savitribai Phule Pune University), graduating in 2026 with an aggregate CGPA of 7.92 (4th Year SGPA: 8.82).
               </p>
               <p>
                 I'm an <strong className="text-white">aspiring Engineer</strong> who loves building real-world projects and also with practical experience in 
@@ -69,7 +69,7 @@ export const About: React.FC = () => (
             <p className="text-sm font-semibold text-white">B.E. Computer Engineering</p>
             <p className="text-xs text-zinc-400">ICEM, Pune · Savitribai Phule Pune University</p>
             <p className="text-xs text-zinc-400">2022 – 2026 (Expected)</p>
-            <p className="text-xs font-mono text-accent-purple">CGPA: 8.79 / 10.0</p>
+            <p className="text-xs font-mono text-accent-purple">Aggregate CGPA: 7.92 / 10.0 (4th Year: 8.82)</p>
           </div>
 
           {/* Focus Areas Grid */}

@@ -179,7 +179,7 @@ export const Hero: React.FC = () => {
                   <p className="text-accent-purple">{'{'}</p>
                   <p className="pl-4">"college": "ICEM, Pune (SPPU)",</p>
                   <p className="pl-4">"degree": "B.E. Computer Engineering",</p>
-                  <p className="pl-4">"cgpa": 8.79,</p>
+                  <p className="pl-4">"cgpa": 7.92,</p>
                   <p className="pl-4">"graduating": 2026,</p>
                   <p className="pl-4">"open_to": ["AI Engineer", "Full Stack Dev", "Data Analyst"],</p>
                   <p className="pl-4">"status": "actively_building"</p>
@@ -203,7 +203,7 @@ export const Hero: React.FC = () => {
               <div className="grid grid-cols-3 gap-2 border-t border-white/5 pt-3">
                 <div className="text-center bg-white/2 px-3 py-2 rounded-lg border border-white/5">
                   <p className="text-[9px] font-mono text-zinc-500 uppercase">CGPA</p>
-                  <p className="text-sm font-semibold text-white font-mono mt-0.5">8.79</p>
+                  <p className="text-sm font-semibold text-white font-mono mt-0.5">7.92</p>
                 </div>
                 <div className="text-center bg-white/2 px-3 py-2 rounded-lg border border-white/5">
                   <p className="text-[9px] font-mono text-zinc-500 uppercase">PROJECTS</p>

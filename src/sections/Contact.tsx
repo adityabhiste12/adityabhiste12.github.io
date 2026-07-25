@@ -82,16 +82,41 @@ export const Contact: React.FC = () => {
     setStatus('sending');
     setLogs([]);
 
-    // Simulated terminal transmission logs
     await appendLog('Establishing transport socket handshake...', 100);
-    await appendLog('Resolving target: contact_endpoint_aditya.sys...', 250);
+    await appendLog('Resolving target: contact_endpoint_aditya.sys...', 200);
     await appendLog('Encoding payload with AES-256-GCM cipher keys...', 200);
-    await appendLog('Verifying anti-bot token signatures...', 150);
-    await appendLog('Compressing telemetry data packages...', 100);
-    await appendLog('Broadcasting network payload...', 300);
-    await appendLog('Transmission acknowledged by remote server (200 OK).', 200);
 
-    setStatus('success');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: '6c7a6d7e-fc4d-4aaf-8823-79e0aeb08d50',
+          name,
+          email,
+          message,
+          from_name: 'Portfolio Contact Form'
+        })
+      });
+
+      await appendLog('Verifying anti-bot token signatures...', 150);
+      await appendLog('Broadcasting network payload...', 200);
+
+      const data = await res.json();
+      if (data.success) {
+        await appendLog('Transmission acknowledged by remote server (200 OK).', 200);
+        setStatus('success');
+      } else {
+        await appendLog(`Error: ${data.message || 'Transmission failed'}`, 200);
+        setStatus('error');
+      }
+    } catch (err) {
+      await appendLog('Transmission failed: Network connection error.', 200);
+      setStatus('error');
+    }
   };
 
   const handleReset = () => {
@@ -129,7 +154,7 @@ export const Contact: React.FC = () => {
 
                 <div className="space-y-4">
                   <a
-                    href="mailto:example@gmail.com"
+                    href="mailto:adityabhiste23@gmail.com"
                     className="flex items-center gap-4 group p-3 rounded-xl bg-zinc-950/40 border border-white/5 hover:border-accent-cyan/30 hover:bg-zinc-900/60 transition-all duration-300"
                   >
                     <div className="p-2.5 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 group-hover:text-accent-cyan transition-colors">
@@ -137,7 +162,7 @@ export const Contact: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-[10px] font-mono text-zinc-500 uppercase">Secure Email</p>
-                      <p className="text-xs text-white font-mono">contact@aditya.sys</p>
+                      <p className="text-xs text-white font-mono">adityabhiste23@gmail.com</p>
                     </div>
                   </a>
 
