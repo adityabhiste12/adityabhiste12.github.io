@@ -34,9 +34,9 @@ export const About: React.FC = () => (
       {/* Heading */}
       <div className="text-left mb-16 space-y-2">
         <p className="text-xs font-mono text-accent uppercase tracking-widest">// ABOUT ME</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Aspiring Engineer</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Graduate Engineer <span className="text-accent-cyan">'26</span></h2>
         <p className="text-sm text-zinc-400 max-w-xl">
-          A final-year Computer Engineering student who loves building things that actually work.
+          Computer Engineering graduate passionate about building intelligent systems, solving real problems, and growing as an engineer.
         </p>
       </div>
 
@@ -49,16 +49,20 @@ export const About: React.FC = () => (
           <SpotlightCard className="p-6" spotlightColor="rgba(170,59,255,0.07)">
             <div className="space-y-4 text-sm text-zinc-300 leading-relaxed">
               <p>
-                I'm <strong className="text-white">Aditya Rajkumar Bhiste</strong>, a final-year Computer Engineering student at 
-                ICEM, Pune (Savitribai Phule Pune University), graduating in 2026 with an aggregate CGPA of 7.92 (4th Year SGPA: 8.82).
+                I'm <strong className="text-white">Aditya Rajkumar Bhiste</strong>, a Computer Engineering graduate (Class of 2026) from
+                ICEM, Pune — Savitribai Phule Pune University — with an aggregate CGPA of 7.92 (4th Year SGPA: 8.82).
               </p>
               <p>
-                I'm an <strong className="text-white">aspiring Engineer</strong> who loves building real-world projects and also with practical experience in 
-                <strong className="text-white"> SQL, Python, REST APIs, and Power BI</strong>. Built and deployed two end-to-end production-grade applications.
-                Interned as a fullstack developer with hands-on exposure to structured workflows, API design, and database management.
+                I enjoy building <strong className="text-white">intelligent, scalable, and user-focused technology</strong> —
+                from AI-powered applications and full-stack web platforms to data-driven solutions.
+                I have practical hands-on experience with <strong className="text-white">Python, SQL, REST APIs, and Power BI</strong>,
+                and have built and deployed two end-to-end production-grade applications.
               </p>
               <p>
-                Strong communicator; comfortable explaining technical issues to both technical and non-technical audiences.
+                I interned as a Full Stack Developer, gaining real exposure to structured workflows, API design,
+                and database management. I'm a strong communicator who thrives on continuous learning,
+                collaboration, and contributing to impactful projects. Currently <strong className="text-white">actively looking
+                for opportunities</strong> to contribute, learn, and grow as an engineer.
               </p>
             </div>
           </SpotlightCard>
@@ -68,7 +72,7 @@ export const About: React.FC = () => (
             <h4 className="text-xs font-mono text-zinc-500 uppercase tracking-widest">Education</h4>
             <p className="text-sm font-semibold text-white">B.E. Computer Engineering</p>
             <p className="text-xs text-zinc-400">ICEM, Pune · Savitribai Phule Pune University</p>
-            <p className="text-xs text-zinc-400">2022 – 2026 (Expected)</p>
+            <p className="text-xs text-zinc-400">2022 – 2026 · <span className="text-emerald-400 font-semibold">Graduated ✓</span></p>
             <p className="text-xs font-mono text-accent-purple">Aggregate CGPA: 7.92 / 10.0 (4th Year: 8.82)</p>
           </div>
 

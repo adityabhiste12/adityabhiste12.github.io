@@ -4,7 +4,7 @@ import SpotlightCard from '../components/SpotlightCard';
 import { Magnetic } from '../components/Magnetic';
 import { ArrowRight, ChevronRight, Download, Sparkles, Terminal } from 'lucide-react';
 
-const roles = ['Computer Engineering Student', 'AI Enthusiast', 'Full Stack Developer', 'Python Developer'];
+const roles = ['Computer Engineering Graduate', 'Building Intelligent Systems', 'Full Stack Developer', 'AI & Data Enthusiast', 'Problem Solver'];
 
 export const Hero: React.FC = () => {
   const [typedText, setTypedText] = useState('');
@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span className="text-[10px] font-mono text-zinc-300 uppercase tracking-widest">
-              Final Year · Computer Engineering · 2026 Graduate
+              Class of 2026 · Computer Engineering Graduate · Open to Opportunities
             </span>
           </motion.div>
 
@@ -100,9 +100,9 @@ export const Hero: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-zinc-400 text-sm max-w-lg leading-relaxed"
           >
-            Passionate builder of real-world AI and web systems. I design full-stack applications, 
-            automate workflows, and explore AI agent orchestration — always with a focus on 
-            solving genuine problems.
+            A freshly graduated Computer Engineering engineer passionate about building intelligent,
+            scalable systems — from AI-powered applications and full-stack platforms to data-driven
+            solutions. Eager to contribute, learn, and grow through real-world impact.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -182,10 +182,10 @@ export const Hero: React.FC = () => {
                   <p className="text-accent-purple">{'{'}</p>
                   <p className="pl-4">"college": "ICEM, Pune (SPPU)",</p>
                   <p className="pl-4">"degree": "B.E. Computer Engineering",</p>
+                  <p className="pl-4">"graduated": 2026,</p>
                   <p className="pl-4">"cgpa": 7.92,</p>
-                  <p className="pl-4">"graduating": 2026,</p>
-                  <p className="pl-4">"open_to": ["AI Engineer", "Full Stack Dev", "Data Analyst"],</p>
-                  <p className="pl-4">"status": "actively_building"</p>
+                  <p className="pl-4">"open_to": ["Graduate Engineer", "Full Stack Dev", "Data Analyst"],</p>
+                  <p className="pl-4">"status": "actively_seeking_opportunities"</p>
                   <p className="text-accent-purple">{'}'}</p>
                 </div>
 
