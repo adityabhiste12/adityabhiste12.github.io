@@ -74,8 +74,8 @@ export const OrbitingIcons: React.FC = () => {
   };
 
   return (
-    <div className="relative flex items-center justify-center h-[420px] sm:h-[650px] w-full max-w-[650px] mx-auto overflow-hidden [perspective:1000px]">
-      <div className="relative flex items-center justify-center w-full h-full [transform:rotateX(60deg)_rotateY(-15deg)] transform-gpu select-none scale-[0.6] sm:scale-100">
+    <div className="relative flex items-center justify-center h-[380px] xs:h-[440px] sm:h-[650px] w-full max-w-[650px] mx-auto overflow-hidden [perspective:1000px]">
+      <div className="relative flex items-center justify-center w-full h-full [transform:rotateX(60deg)_rotateY(-15deg)] transform-gpu select-none scale-[0.48] xs:scale-[0.58] sm:scale-90 md:scale-100">
 
         {/* Core Node */}
         <div className="absolute z-30 flex flex-col items-center justify-center w-24 h-24 rounded-full border-2 border-accent bg-[#07070d]/90 shadow-[0_0_50px_rgba(170,59,255,0.7)] [transform:rotateX(-60deg)_rotateY(15deg)] group transition-all duration-500 hover:scale-110">
@@ -86,31 +86,31 @@ export const OrbitingIcons: React.FC = () => {
 
         {/* Ring 1 (Inner) */}
         <div
-          className="absolute w-[220px] h-[220px] rounded-full border border-dashed border-white/5 animate-spin-slow"
+          className="absolute w-[220px] h-[220px] rounded-full border border-dashed border-white/10 animate-spin-slow"
           style={{ animationDuration: '30s' }}
         >
           {innerRing.map((item) =>
-            renderNode(item, r1, 'hover:border-accent hover:shadow-[0_0_20px_rgba(170,59,255,0.4)]')
+            renderNode(item, r1, 'hover:border-accent hover:shadow-[0_0_20px_rgba(170,59,255,0.4)] active:scale-110')
           )}
         </div>
 
         {/* Ring 2 (Middle) */}
         <div
-          className="absolute w-[400px] h-[400px] rounded-full border border-dashed border-white/5 animate-spin-reverse"
+          className="absolute w-[400px] h-[400px] rounded-full border border-dashed border-white/10 animate-spin-reverse"
           style={{ animationDuration: '45s' }}
         >
           {middleRing.map((item) =>
-            renderNode(item, r2, 'hover:border-accent-cyan hover:shadow-[0_0_20px_rgba(0,240,255,0.4)]')
+            renderNode(item, r2, 'hover:border-accent-cyan hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] active:scale-110')
           )}
         </div>
 
         {/* Ring 3 (Outer) */}
         <div
-          className="absolute w-[580px] h-[580px] rounded-full border border-dashed border-white/5 animate-spin-slow"
+          className="absolute w-[580px] h-[580px] rounded-full border border-dashed border-white/10 animate-spin-slow"
           style={{ animationDuration: '60s' }}
         >
           {outerRing.map((item) =>
-            renderNode(item, r3, 'hover:border-accent-purple hover:shadow-[0_0_20px_rgba(185,103,255,0.4)]')
+            renderNode(item, r3, 'hover:border-accent-purple hover:shadow-[0_0_20px_rgba(185,103,255,0.4)] active:scale-110')
           )}
         </div>
 

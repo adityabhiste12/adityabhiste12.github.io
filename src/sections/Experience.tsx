@@ -56,33 +56,33 @@ const timelineData: TimelineItem[] = [
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="relative py-24 w-full overflow-hidden">
-      <div className="w-[90%] max-w-4xl mx-auto z-10 relative">
+    <section id="experience" className="relative py-16 sm:py-24 w-full overflow-hidden">
+      <div className="w-[92%] sm:w-[90%] max-w-4xl mx-auto z-10 relative">
         {/* Heading */}
-        <div className="text-left mb-20 space-y-2">
-          <p className="text-xs font-mono text-accent uppercase tracking-widest">// DECRYPTING MILESTONES...</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div className="text-left mb-12 sm:mb-20 space-y-2">
+          <p className="text-[11px] sm:text-xs font-mono text-accent uppercase tracking-widest">// DECRYPTING MILESTONES...</p>
+          <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
             Timeline & Experience
           </h2>
-          <p className="text-sm text-zinc-400 max-w-xl">
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
             My educational progression, hackathon landmarks, industry internships, and certified skill evaluations.
           </p>
         </div>
 
         {/* Vertical Timeline Wrapper */}
-        <div className="relative border-l border-zinc-800 ml-4 md:ml-6 space-y-12">
+        <div className="relative border-l border-zinc-800 ml-3 sm:ml-6 space-y-8 sm:space-y-12">
           {timelineData.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
+              viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: idx * 0.15 }}
-              className="relative pl-8 md:pl-10"
+              className="relative pl-6 sm:pl-10"
             >
               {/* Timeline Bullet Node Icon */}
               <div 
-                className="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 shadow-[0_0_15px_rgba(0,0,0,0.8)] z-10 hover:border-accent hover:text-white transition-colors duration-300"
+                className="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 shadow-[0_0_15px_rgba(0,0,0,0.8)] z-10 hover:border-accent hover:text-white transition-colors duration-300"
                 style={{
                   boxShadow: `0 0 20px ${item.color.replace('0.12', '0.2')}`
                 }}
@@ -91,20 +91,20 @@ export const Experience: React.FC = () => {
               </div>
 
               {/* Timeline Card */}
-              <SpotlightCard className="p-6 border-white/5 text-left" spotlightColor={item.color}>
+              <SpotlightCard className="p-4 sm:p-6 border-white/5 text-left" spotlightColor={item.color}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/5 pb-3 mb-4">
                   <div>
-                    <span className="text-[10px] font-mono text-accent-cyan uppercase tracking-widest bg-cyan-950/20 border border-cyan-500/10 px-2 py-0.5 rounded">
+                    <span className="text-[9px] sm:text-[10px] font-mono text-accent-cyan uppercase tracking-widest bg-cyan-950/20 border border-cyan-500/10 px-2 py-0.5 rounded">
                       {item.type}
                     </span>
-                    <h3 className="text-base font-bold text-white tracking-wide mt-2">
+                    <h3 className="text-sm sm:text-base font-bold text-white tracking-wide mt-1.5">
                       {item.title}
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       {item.subtitle}
                     </p>
                   </div>
-                  <span className="text-xs font-mono text-zinc-500 font-semibold bg-white/2 border border-white/5 px-2.5 py-1 rounded-full whitespace-nowrap align-self-start sm:align-self-center">
+                  <span className="text-[11px] sm:text-xs font-mono text-zinc-500 font-semibold bg-white/2 border border-white/5 px-2.5 py-1 rounded-full whitespace-nowrap self-start sm:self-center">
                     {item.date}
                   </span>
                 </div>

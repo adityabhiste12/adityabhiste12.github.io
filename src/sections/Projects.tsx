@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import SpotlightCard from '../components/SpotlightCard';
-import { ExternalLink } from 'lucide-react';
+import { ProjectsMenu } from '../components/ProjectMenu';
+import { ExternalLink, LayoutGrid, ListFilter } from 'lucide-react';
 
 const GithubIcon: React.FC<{ size?: number; className?: string }> = ({ size = 14, className = '' }) => (
   <svg height={size} width={size} className={className} viewBox="0 0 24 24" fill="none"
@@ -11,7 +12,7 @@ const GithubIcon: React.FC<{ size?: number; className?: string }> = ({ size = 14
   </svg>
 );
 
-interface Project {
+export interface Project {
   title: string;
   subtitle: string;
   description: string;
@@ -34,7 +35,7 @@ const projects: Project[] = [
     github: 'https://github.com/adityabhiste',
     demo: '#',
     accentColor: 'text-amber-400',
-    glowColor: 'rgba(245,158,11,0.12)',
+    glowColor: 'rgba(245,158,11,0.15)',
     snippet: `model = XGBRegressor(n_estimators=300)\nmodel.fit(X_train, y_train)\nforecast = model.predict(X_future)\npd.DataFrame(forecast).to_sql('predictions', engine)`,
     icon: <ChartIcon />,
   },
@@ -47,128 +48,191 @@ const projects: Project[] = [
     github: 'https://github.com/adityabhiste12/Sign-translator.git',
     demo: '#',
     accentColor: 'text-accent-purple',
-    glowColor: 'rgba(170,59,255,0.12)',
+    glowColor: 'rgba(170,59,255,0.15)',
     snippet: `results = hands.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))\nif results.multi_hand_landmarks:\n  features = extract_normalized_landmarks(results)\n  prediction = model.predict([features])`,
     icon: <BrainIcon />,
   },
   {
     title: 'Personal Portfolio',
-    subtitle: 'This site · React + Tailwind + Framer Motion',
+    subtitle: '2D + 3D Interactive Portfolio Engine',
     description:
-      'A futuristic, interactive developer portfolio built with React, Vite, Tailwind CSS v4, and Framer Motion. Features ReactBits physics Lanyard, gooey navigation, spotlight hover effects, and smooth scroll animations.',
-    tech: ['React.js', 'Tailwind CSS', 'Framer Motion', 'ReactBits'],
+      'A modern developer portfolio built with React 19, Vite, Tailwind CSS, Three.js, and React Bits. Features WebGL liquid molten metal shader, 3D technology constellation, physical Rapier Lanyard, and floating dock navigation.',
+    tech: ['React.js', 'Three.js', 'Rapier Physics', 'OGL Shader', 'Tailwind CSS'],
     github: 'https://github.com/adityabhiste12/adityabhiste12.github.io.git',
     demo: '#',
-    accentColor: 'text-emerald-400',
-    glowColor: 'rgba(16,185,129,0.12)',
-    snippet: `const SpotlightCard = ({ children }) => {\n  const [pos, setPos] = useState({ x: 0, y: 0 });\n  // tracks cursor → radial gradient glow\n  return <div onMouseMove={track}>{children}</div>;\n};`,
+    accentColor: 'text-accent-cyan',
+    glowColor: 'rgba(0,240,255,0.15)',
+    snippet: `const Dock = () => {\n  const mouseX = useMotionValue(Infinity);\n  // macOS spring physics magnification\n  return <motion.div onMouseMove={track}>{items}</motion.div>;\n};`,
     icon: <PortfolioIcon />,
   },
 ];
 
-export const Projects: React.FC = () => (
-  <section id="projects" className="relative py-24 w-full overflow-hidden">
-    <div className="w-[90%] max-w-6xl mx-auto z-10 relative">
-      {/* Heading */}
-      <div className="text-left mb-16 space-y-2">
-        <p className="text-xs font-mono text-accent uppercase tracking-widest">// PROJECTS</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">Things I've Built</h2>
-        <p className="text-sm text-zinc-400 max-w-xl">
-          Real-world projects across AI, full-stack web, real-time systems, and data analytics.
-        </p>
-      </div>
+export const Projects: React.FC = () => {
+  const [viewMode, setViewMode] = useState<'grid' | 'accordion'>('grid');
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project, idx) => (
-          <TiltCard key={project.title} project={project} index={idx} />
-        ))}
-      </div>
-    </div>
-  </section>
-);
+  return (
+    <section id="projects" className="relative py-16 sm:py-24 w-full overflow-hidden">
+      <div className="w-[92%] sm:w-[90%] max-w-6xl mx-auto z-10 relative space-y-10 sm:space-y-14">
+        
+        {/* Header & View Switcher */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left border-b border-white/5 pb-6">
+          <div className="space-y-2">
+            <p className="text-[11px] sm:text-xs font-mono text-accent uppercase tracking-widest">// FEATURED SYSTEMS</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">Engineering Projects</h2>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
+              Production-grade applications across machine learning, real-time computer vision, full-stack web platforms, and data analytics.
+            </p>
+          </div>
 
-/* ── 3D Tilt Card ── */
+          {/* View Mode Toggle */}
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-950/80 border border-white/10 self-start sm:self-auto">
+            <button
+              onClick={() => setViewMode('grid')}
+              data-cursor="target"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all min-h-[36px] ${
+                viewMode === 'grid'
+                  ? 'bg-white/15 text-white shadow font-semibold'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <LayoutGrid size={13} />
+              <span>3D Grid</span>
+            </button>
+            <button
+              onClick={() => setViewMode('accordion')}
+              data-cursor="target"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all min-h-[36px] ${
+                viewMode === 'accordion'
+                  ? 'bg-white/15 text-white shadow font-semibold'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <ListFilter size={13} />
+              <span>Inspector</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Content View */}
+        {viewMode === 'grid' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {projects.map((project, idx) => (
+              <TiltCard key={project.title} project={project} index={idx} />
+            ))}
+          </div>
+        ) : (
+          <div className="p-4 sm:p-6 rounded-3xl bg-black/40 border border-white/10 backdrop-blur-md">
+            <ProjectsMenu projects={projects} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+/* ── 3D Tilt Card Component ── */
 const TiltCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [isTouchDevice] = React.useState<boolean>(
+    () => typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window)
+  );
+
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 120, damping: 14 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), { stiffness: 120, damping: 14 });
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 140, damping: 16 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 140, damping: 16 });
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (isTouchDevice || !cardRef.current) return;
     const r = cardRef.current.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
-  const onLeave = () => { mx.set(0); my.set(0); };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.55, delay: index * 0.08 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
       className="w-full h-full"
     >
       <motion.div
         ref={cardRef}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={isTouchDevice ? {} : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="w-full h-full [perspective:1000px]"
       >
-        <SpotlightCard className="p-6 flex flex-col h-full w-full pointer-events-auto" spotlightColor={project.glowColor}>
+        <SpotlightCard className="p-5 sm:p-6 flex flex-col h-full w-full pointer-events-auto" spotlightColor={project.glowColor}>
           {/* Header */}
-          <div className="flex items-start gap-3 mb-4" style={{ transform: 'translateZ(12px)' }}>
+          <div className="flex items-start gap-3 mb-4" style={{ transform: isTouchDevice ? 'none' : 'translateZ(15px)' }}>
             <div className="p-2.5 rounded-xl bg-zinc-950/80 border border-white/10 shrink-0">
               {project.icon}
             </div>
             <div className="text-left">
-              <h3 className="text-sm font-bold text-white tracking-wide">{project.title}</h3>
-              <p className={`text-[10px] font-mono ${project.accentColor} mt-0.5`}>{project.subtitle}</p>
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">{project.title}</h3>
+              <p className={`text-[11px] sm:text-xs font-mono ${project.accentColor} mt-0.5`}>{project.subtitle}</p>
             </div>
           </div>
 
           {/* Description */}
-          <p className="text-xs text-zinc-400 text-left leading-relaxed mb-4" style={{ transform: 'translateZ(8px)' }}>
+          <p className="text-xs sm:text-sm text-zinc-300 text-left leading-relaxed mb-4" style={{ transform: isTouchDevice ? 'none' : 'translateZ(10px)' }}>
             {project.description}
           </p>
 
-          {/* Code preview */}
-          <div className="bg-black/95 rounded-xl border border-white/5 p-4 text-left font-mono text-[9px] text-zinc-400 h-24 overflow-hidden relative mb-4"
-            style={{ transform: 'translateZ(20px)' }}>
-            <div className="absolute top-2 right-3 flex items-center gap-1 opacity-50">
+          {/* Code snippet preview */}
+          <div className="bg-black/95 rounded-xl border border-white/10 p-3.5 text-left font-mono text-[9.5px] sm:text-[10px] text-zinc-400 h-24 overflow-hidden relative mb-4"
+            style={{ transform: isTouchDevice ? 'none' : 'translateZ(22px)' }}>
+            <div className="absolute top-2 right-3 flex items-center gap-1 opacity-60">
               <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan" />
-              <span className="text-[7px]">PREVIEW</span>
+              <span className="text-[7.5px] tracking-wider">CODE PREVIEW</span>
             </div>
             <pre className="leading-relaxed whitespace-pre-wrap">{project.snippet}</pre>
           </div>
 
           {/* Tech chips */}
-          <div className="flex flex-wrap gap-1.5 mb-5" style={{ transform: 'translateZ(10px)' }}>
+          <div className="flex flex-wrap gap-1.5 mb-5" style={{ transform: isTouchDevice ? 'none' : 'translateZ(12px)' }}>
             {project.tech.map((t) => (
-              <span key={t} className="text-[9px] font-mono text-zinc-400 bg-white/5 border border-white/5 px-2 py-0.5 rounded">
+              <span key={t} className="text-[10px] font-mono text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md">
                 {t}
               </span>
             ))}
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-auto" style={{ transform: 'translateZ(12px)' }}>
-            <span className="text-[8px] font-mono text-zinc-600 uppercase tracking-widest">
-              PROJECT · {String(index + 1).padStart(2, '0')}
+          <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-auto" style={{ transform: isTouchDevice ? 'none' : 'translateZ(15px)' }}>
+            <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest">
+              SYSTEM · {String(index + 1).padStart(2, '0')}
             </span>
-            <div className="flex items-center gap-3">
-              <a href={project.github} target="_blank" rel="noreferrer"
-                className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-400 hover:text-white transition-colors relative z-20">
-                <GithubIcon size={12} />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <a
+                href={project.github}
+                data-cursor="target"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1.5 text-xs font-mono text-zinc-200 hover:text-white px-3 py-2 rounded-lg bg-zinc-900/80 border border-white/10 hover:border-white/25 transition-all min-h-[40px] touch-target"
+              >
+                <GithubIcon size={13} />
                 SOURCE
               </a>
-              <a href={project.demo} target="_blank" rel="noreferrer"
-                className="flex items-center gap-1.5 text-[10px] font-mono text-accent-cyan hover:text-cyan-300 transition-colors relative z-20">
-                <ExternalLink size={12} />
-                DEMO
+              <a
+                href={project.demo}
+                data-cursor="target"
+                target="_blank"
+                rel="noreferrer"
+                className={`flex items-center gap-1.5 text-xs font-mono px-3 py-2 rounded-lg border transition-all min-h-[40px] touch-target ${
+                  project.demo === '#'
+                    ? 'text-zinc-500 border-white/5 bg-zinc-900/30 cursor-not-allowed'
+                    : 'text-accent-cyan hover:text-cyan-300 bg-cyan-950/40 border-cyan-500/30 hover:border-cyan-500/50'
+                }`}
+              >
+                <ExternalLink size={13} />
+                {project.demo === '#' ? 'DEMO' : 'LIVE'}
               </a>
             </div>
           </div>
@@ -178,7 +242,7 @@ const TiltCard: React.FC<{ project: Project; index: number }> = ({ project, inde
   );
 };
 
-/* ── Inline SVG icons ── */
+/* ── SVG Icons ── */
 function BrainIcon() {
   return (
     <svg className="w-5 h-5 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -186,6 +250,7 @@ function BrainIcon() {
     </svg>
   );
 }
+
 function ChartIcon() {
   return (
     <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,10 +258,13 @@ function ChartIcon() {
     </svg>
   );
 }
+
 function PortfolioIcon() {
   return (
-    <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
     </svg>
   );
 }
+
+export default Projects;

@@ -114,6 +114,7 @@ export const Contact: React.FC = () => {
         setStatus('error');
       }
     } catch (err) {
+      void err;
       await appendLog('Transmission failed: Network connection error.', 200);
       setStatus('error');
     }
@@ -128,46 +129,46 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 w-full overflow-hidden">
-      <div className="w-[90%] max-w-5xl mx-auto z-10 relative">
+    <section id="contact" className="relative py-16 sm:py-24 w-full overflow-hidden">
+      <div className="w-[92%] sm:w-[90%] max-w-5xl mx-auto z-10 relative">
         {/* Heading */}
-        <div className="text-left mb-16 space-y-2">
-          <p className="text-xs font-mono text-accent uppercase tracking-widest">// NETWORKING PROTOCOLS...</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div className="text-left mb-10 sm:mb-16 space-y-2">
+          <p className="text-[11px] sm:text-xs font-mono text-accent uppercase tracking-widest">// NETWORKING PROTOCOLS...</p>
+          <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
             Connect & Transmit
           </h2>
-          <p className="text-sm text-zinc-400 max-w-xl">
+          <p className="text-xs sm:text-sm text-zinc-400 max-w-xl">
             Transmit an encrypted packet message or ping my developer portals across the global network index.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left Column: Glass contact details and Social cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <SpotlightCard className="p-6 text-left flex-1" spotlightColor="rgba(0, 240, 255, 0.08)">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-5 sm:gap-6">
+            <SpotlightCard className="p-5 sm:p-6 text-left flex-1" spotlightColor="rgba(0, 240, 255, 0.08)">
               <div className="space-y-6">
                 <div className="border-b border-white/5 pb-3">
-                  <h3 className="text-sm font-semibold text-white uppercase tracking-wider font-mono">
+                  <h3 className="text-xs sm:text-sm font-semibold text-white uppercase tracking-wider font-mono">
                     Direct Portals
                   </h3>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3.5 sm:space-y-4">
                   <a
                     href="mailto:adityabhiste23@gmail.com"
-                    className="flex items-center gap-4 group p-3 rounded-xl bg-zinc-950/40 border border-white/5 hover:border-accent-cyan/30 hover:bg-zinc-900/60 transition-all duration-300"
+                    className="flex items-center gap-3 sm:gap-4 group p-3 rounded-xl bg-zinc-950/40 border border-white/5 hover:border-accent-cyan/30 hover:bg-zinc-900/60 transition-all duration-300 min-h-[44px] touch-target"
                   >
-                    <div className="p-2.5 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 group-hover:text-accent-cyan transition-colors">
+                    <div className="p-2.5 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 group-hover:text-accent-cyan transition-colors shrink-0">
                       <Mail size={16} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[10px] font-mono text-zinc-500 uppercase">Secure Email</p>
-                      <p className="text-xs text-white font-mono">adityabhiste23@gmail.com</p>
+                      <p className="text-xs text-white font-mono truncate">adityabhiste23@gmail.com</p>
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-4 p-3 rounded-xl bg-zinc-950/40 border border-white/5">
-                    <div className="p-2.5 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400">
+                  <div className="flex items-center gap-3 sm:gap-4 p-3 rounded-xl bg-zinc-950/40 border border-white/5 min-h-[44px]">
+                    <div className="p-2.5 rounded-lg bg-zinc-900 border border-white/5 text-zinc-400 shrink-0">
                       <Terminal size={16} />
                     </div>
                     <div>
@@ -183,17 +184,17 @@ export const Contact: React.FC = () => {
             </SpotlightCard>
 
             {/* Social Grid */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
               <a
                 href="https://github.com/adityabhiste12"
                 target="_blank"
                 rel="noreferrer"
-                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center"
+                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center min-h-[64px] touch-target"
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="flex flex-col items-center gap-2">
-                  <GithubIcon className="text-zinc-400 group-hover:text-white transition-colors" size={24} />
-                  <span className="text-[10px] font-mono text-zinc-500 tracking-wider">GITHUB</span>
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                  <GithubIcon className="text-zinc-400 group-hover:text-white transition-colors" size={22} />
+                  <span className="text-[9px] sm:text-[10px] font-mono text-zinc-500 tracking-wider">GITHUB</span>
                 </div>
               </a>
 
@@ -201,12 +202,12 @@ export const Contact: React.FC = () => {
                 href="https://www.linkedin.com/in/aditya-bhiste-11831a387"
                 target="_blank"
                 rel="noreferrer"
-                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center"
+                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center min-h-[64px] touch-target"
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-accent-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="flex flex-col items-center gap-2">
-                  <LinkedinIcon className="text-zinc-400 group-hover:text-accent-cyan transition-colors" size={24} />
-                  <span className="text-[10px] font-mono text-zinc-500 tracking-wider">LINKEDIN</span>
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                  <LinkedinIcon className="text-zinc-400 group-hover:text-accent-cyan transition-colors" size={22} />
+                  <span className="text-[9px] sm:text-[10px] font-mono text-zinc-500 tracking-wider">LINKEDIN</span>
                 </div>
               </a>
 
@@ -214,12 +215,12 @@ export const Contact: React.FC = () => {
                 href="https://www.instagram.com/its_aditya_.25?igsh=Z205YmU5MWtwdnlz"
                 target="_blank"
                 rel="noreferrer"
-                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center"
+                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-zinc-900/40 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-white/10 hover:bg-zinc-900/70 text-center flex justify-center items-center min-h-[64px] touch-target"
               >
                 <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="flex flex-col items-center gap-2">
-                  <InstagramIcon className="text-zinc-400 group-hover:text-pink-500 transition-colors" size={24} />
-                  <span className="text-[10px] font-mono text-zinc-500 tracking-wider">INSTAGRAM</span>
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                  <InstagramIcon className="text-zinc-400 group-hover:text-pink-500 transition-colors" size={22} />
+                  <span className="text-[9px] sm:text-[10px] font-mono text-zinc-500 tracking-wider">INSTAGRAM</span>
                 </div>
               </a>
             </div>

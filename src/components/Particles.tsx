@@ -122,7 +122,10 @@ const Particles: React.FC<ParticlesProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({ dpr: pixelRatio, depth: false, alpha: true });
+    const isTouch = typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+    const effectiveDpr = isTouch ? Math.min(pixelRatio, 1.25) : pixelRatio;
+
+    const renderer = new Renderer({ dpr: effectiveDpr, depth: false, alpha: true });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);
@@ -146,11 +149,11 @@ const Particles: React.FC<ParticlesProps> = ({
       mouseRef.current = { x, y };
     };
 
-    if (moveParticlesOnHover) {
+    if (moveParticlesOnHover && !isTouch) {
       container.addEventListener('mousemove', handleMouseMove);
     }
 
-    const count = particleCount;
+    const count = isTouch ? Math.min(particleCount, 65) : particleCount;
     const positions = new Float32Array(count * 3);
     const randoms = new Float32Array(count * 4);
     const colors = new Float32Array(count * 3);

@@ -1,78 +1,62 @@
-import Particles from './components/Particles';
-import GooeyNav from './components/GooeyNav';
+import LiquidChrome from './components/LiquidChrome';
+import Dock from './components/Dock';
+import TargetCursor from './components/TargetCursor';
+
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { Experience } from './sections/Experience';
-import { OrbitingIcons } from './components/OrbitingIcons';
 import { Contact } from './sections/Contact';
 
 function App() {
   return (
-    <div className="relative min-h-screen w-full bg-[#020205] text-zinc-400 font-sans selection:bg-accent/30 selection:text-white overflow-x-hidden">
-      {/* 3D Interactive Canvas Network */}
-      <div className="fixed inset-0 z-0 h-full w-full pointer-events-none opacity-40">
-        <Particles
-          particleColors={['#ffffff', '#ffffff']}
-          particleCount={200}
-          particleSpread={10}
-          speed={0.1}
-          particleBaseSize={100}
-          moveParticlesOnHover={true}
-          alphaParticles={true}
-          disableRotation={false}
+    <div className="relative min-h-screen w-full bg-[#05070c] text-zinc-400 font-sans selection:bg-accent/30 selection:text-white overflow-x-hidden">
+      
+      {/* ── 1. Desktop Target Cursor Reticle ── */}
+      <TargetCursor />
+
+      {/* ── 2. Molten Metal / Liquid Chrome Background Foundation ── */}
+      <div className="fixed inset-0 z-0 h-full w-full pointer-events-none opacity-45">
+        <LiquidChrome
+          baseColor={[0.10, 0.12, 0.18]} // Polished graphite / brushed gunmetal
+          speed={0.35}
+          amplitude={0.30}
+          interactive={true}
         />
       </div>
 
-      {/* Floating Gooey Nav */}
-      <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50">
-        <GooeyNav
-          items={[
-            { label: 'Home', href: '#home' },
-            { label: 'About', href: '#about' },
-            { label: 'Skills', href: '#skills' },
-            { label: 'Projects', href: '#projects' },
-            { label: 'Contact', href: '#contact' },
-          ]}
-        />
-      </div>
+      {/* Ambient Depth Gradients & Grid */}
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(170,59,255,0.08)_0%,transparent_60%)]" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-grid-bg opacity-[0.25]" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,#05070c_95%)]" />
 
-      {/* Main Content Layout */}
+      {/* ── 3. Verified Floating Dock Navigation ── */}
+      <Dock />
+
+      {/* ── 4. Main Structured Sections ── */}
       <main className="relative z-10 w-full flex flex-col items-center">
-        {/* Sections */}
         <Hero />
         <About />
         <Skills />
         <Projects />
         <Experience />
-
-        {/* Orbiting Tech Stack Showcase */}
-        <section id="tech-showcase" className="relative py-24 w-full flex flex-col items-center justify-center overflow-hidden">
-          <div className="w-[90%] max-w-4xl mx-auto z-10 relative">
-            <div className="text-center mb-6 space-y-2">
-              <p className="text-xs font-mono text-accent uppercase tracking-widest">// COGNITIVE TECH CONSTELLATION...</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                Tech Stack Constellation
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
-                An interactive 3D constellation rendering my core engineering technologies and language proficiencies. Hover nodes to inspect.
-              </p>
-            </div>
-            <OrbitingIcons />
-          </div>
-        </section>
-
         <Contact />
       </main>
 
-      {/* Global Footer */}
-      <footer className="relative z-10 w-full py-8 border-t border-white/5 bg-black/40 backdrop-blur-md text-center text-xs font-mono text-zinc-600">
-        <div className="w-[90%] max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} ADITYA.SYS. ALL DIRECT DIAGNOSTICS RESERVED.</p>
-          <p className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            SECURE PORTAL 100% OPERATIONAL
+      {/* ── 5. Global Footer ── */}
+      <footer className="relative z-10 w-full py-12 border-t border-white/5 bg-black/40 backdrop-blur-xl text-center text-xs font-mono text-zinc-500 pb-28 sm:pb-24">
+        <div className="w-[92%] sm:w-[90%] max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="text-left space-y-1">
+            <p className="text-white font-semibold font-sans">Aditya Rajkumar Bhiste</p>
+            <p className="text-[11px] text-zinc-500">Computer Engineering Graduate · SPPU, Pune</p>
+          </div>
+          <p className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-full border border-white/5 text-zinc-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <span>Open to Engineering Roles · Class of 2026</span>
+          </p>
+          <p className="text-[11px] text-zinc-600">
+            © {new Date().getFullYear()} Aditya Bhiste. All rights reserved.
           </p>
         </div>
       </footer>
